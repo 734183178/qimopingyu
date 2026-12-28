@@ -447,6 +447,104 @@ body{-webkit-text-size-adjust:100%}
  .proofGrid .proofOptions{padding-inline:12px}
  .proofGrid .proofFoot{font-size:14px}
 }
+
+/* ================= 方案C：侧栏工作台（布局层） ================= */
+@media screen{
+body{background:#edf2ee}
+#bar{position:fixed;inset:0 auto 0 0;width:260px;z-index:9}
+#bar .side{display:flex;flex-direction:column;height:100%;padding:26px 16px 18px;gap:0;background:linear-gradient(180deg,#0e5b53,#0b453f);color:#e8f5f0;box-sizing:border-box;overflow-y:auto}
+.sideBrand{display:flex;align-items:center;gap:12px;padding:0 6px 20px;margin-bottom:20px;border-bottom:1px solid #ffffff26;flex:none}
+.sideBrand svg{width:42px;height:42px;flex:none}
+.sideBrand span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.sideBrand b{font-size:22px;font-weight:700;font-family:var(--serif);letter-spacing:1.5px;white-space:nowrap}
+.sideBrand small{margin-top:4px;font-size:12.5px;letter-spacing:.4px;color:#a5d4c7;white-space:nowrap}
+#bar .steps{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+#bar .steps button{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:11px 12px;border-radius:14px;border:1px solid #ffffff14;background:#ffffff0d;color:#bfe3d8;font-size:16px;line-height:1.25;text-align:left;box-sizing:border-box}
+#bar .steps button:hover{background:#ffffff1c}
+#bar .steps b{width:30px;height:30px;flex:none;background:#ffffff1a;color:#dcf3ec;font-size:14px;border-radius:50%}
+#bar .steps .active{background:#fff;color:#0b564e;border-color:#fff;box-shadow:0 4px 16px #00120f33}
+#bar .steps .active b{background:#127a6d;color:#fff}
+#bar .steps .done{color:#8fe0cc}
+#bar .steps .done b{background:#ffffff22;color:#a9efdd}
+#bar .steps i{display:none}
+.stTxt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stTxt strong{font-weight:600;font-size:16px;letter-spacing:.4px;line-height:1.3}
+.stTxt small{font-size:12px;line-height:1.35;color:inherit;opacity:.62;white-space:nowrap}
+.sideFoot{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid #ffffff26;flex:none}
+.sideFoot small{display:flex;align-items:center;gap:7px;padding:0 6px;color:#a5d4c7;font-size:12.5px;letter-spacing:.4px;line-height:1.4}
+.sideFoot small:before{content:'';width:7px;height:7px;border-radius:50%;flex:none;background:#5fd3b6;box-shadow:0 0 0 3px #5fd3b633}
+.sideFoot .btn{background:#ffffff12;border-color:#ffffff2e;color:#eaf7f2;width:100%;min-height:42px;justify-content:center;gap:7px;font-size:14.5px;padding:9px 10px;border-radius:12px;box-sizing:border-box}
+.sideFoot .btn svg{width:17px;height:17px}
+main#app,#app.proof{width:auto !important;max-width:1500px !important;margin:0 auto 0 260px !important;padding:0 32px 26px}
+/* 首页：左侧设置栏 + 右侧导入工作区 */
+.homeTop{padding:34px 2px 20px}
+.homeTop h1{font-size:38px;letter-spacing:2px}
+.homeTop p{margin:10px 0 0;color:#496b65;font-size:18px}
+.homeTop em{font-style:normal;position:relative;isolation:isolate}
+.homeTop em:after{content:'';position:absolute;left:-2px;right:-2px;height:9px;bottom:4px;z-index:-1;transform:rotate(-2deg);border-radius:50%;background:#f6ce77}
+.homeGrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.homeGrid .basic{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:24px}
+.homeGrid .basic h2{font-size:19px}
+.homeGrid .basic .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.homeGrid .basic .btn{width:100%;justify-content:center;font-size:16px;min-width:0}
+.homeGrid .basic label{margin:0;flex-direction:column;align-items:stretch;gap:6px;font-size:14px;color:var(--sub)}
+.homeGrid .basic input{width:100%}
+.homeGrid .go{width:100%;justify-content:center;margin-top:2px}
+.homeGrid .lock{display:flex;align-items:flex-start;gap:6px;line-height:1.5;font-size:12.5px}
+.homeGrid .lock .i{width:15px;flex:none;margin-top:3px}
+.homeGrid .entry{display:block;margin:0}
+.homeGrid .entry section+section{border-left:0;border-top:1px solid var(--line);border-radius:0 0 17px 17px}
+.homeGrid .entry textarea{min-height:185px}
+
+/* 顶部横向学生名单条（C/D 共用） */
+.roster{display:flex;align-items:center;gap:12px;padding:11px 15px;margin-bottom:14px;overflow:hidden}
+.roster .panelTitle{margin:0;flex-direction:column;align-items:flex-start;gap:1px;flex:none}
+.roster .panelTitle h2{font-size:16px}
+.roster .panelTitle small{font-size:12px}
+.roster .search{width:118px;margin:0;flex:none;font-size:15px}
+.roster .segments{flex:none;width:126px}
+.roster #people{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;padding:3px 2px}
+.roster .person{flex:0 0 auto;width:auto;display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0;padding:6px 11px;border:1px solid #e2ebe6;border-radius:11px;background:#f6f9f7;font-size:15px;line-height:1.35;text-align:left}
+.roster .person .index{display:none}
+.roster .person .stretch{flex:none;max-width:96px}
+.roster .person small{font-size:11.5px}
+.roster .person.active{background:var(--mint);border-color:#79bfa9;color:#075e54}
+.roster #people>p{margin:8px 4px;white-space:nowrap}
+.roster .btn.soft{flex:none;padding:8px 12px;font-size:14.5px;white-space:nowrap}
+
+/* 写评语：学生条在上，下分 特点 / 评语 两栏 */
+.desk{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) !important;gap:16px !important;height:calc(100dvh - 228px) !important;min-height:540px}
+/* 核对与导出：A4 预览换到左边，选项在右 */
+#app.proof .proofGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) !important;gap:20px !important}
+#app.proof .proofRight{order:-1}
+#app.proof .proofRight .proofStage{height:clamp(420px,calc(100dvh - 330px),700px) !important}
+}
+@media screen and (max-width:900px){
+ #bar{position:static;width:auto}
+ #bar .side{flex-direction:row;flex-wrap:wrap;height:auto;padding:12px 14px;gap:10px}
+ .sideBrand{flex:1;padding:0 2px;margin:0;border:0}
+ .sideBrand b{font-size:19px;letter-spacing:1px}
+ .sideBrand svg{width:34px;height:34px}
+ .sideBrand small{display:none}
+ #bar .steps{flex-direction:row;order:3;flex:1 0 100%;gap:6px;min-height:0}
+ #bar .steps button{min-height:0;padding:7px 8px;font-size:14px;border-radius:10px}
+ #bar .steps b{width:24px;height:24px;font-size:12px}
+ .stTxt small{line-height:1.2}
+ .stTxt small{display:none}
+ .sideFoot{flex-direction:row;align-items:center;border:0;padding:0;gap:8px}
+ .sideFoot small{white-space:nowrap;padding:0;font-size:12px}
+ .sideFoot .btn{width:auto;min-height:0;padding:7px 12px}
+ main#app,#app.proof{margin:0 auto !important;padding:0 14px 26px !important}
+ .homeGrid{grid-template-columns:1fr}
+ .homeTop{padding:20px 2px 14px}
+ .homeTop h1{font-size:28px}
+ .roster{flex-wrap:wrap}
+ .roster #people{flex:1 0 100%;order:5}
+ .desk{grid-template-columns:1fr !important;height:auto !important;min-height:0}
+ .desk>.box{max-height:none}
+ #app.proof .proofGrid{grid-template-columns:1fr !important}
+ #app.proof .proofRight{order:0}
+}
 </style></head>
 <body><header id="bar"></header><main id="app"></main><div id="print"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <input type="file" id="upload" hidden accept=".csv,.xlsx,.txt,.tsv"><input type="file" id="restore" hidden accept=".json">
@@ -18604,7 +18702,8 @@ const sheetIcon=`<svg viewBox="0 0 128 92" aria-hidden="true"><ellipse cx="63" c
 const btn=(a,t,c='btn',v='',extra='')=>`<button data-a="${a}" data-v="${esc(v)}" class="${c}" ${extra}>${t}</button>`;
 const opt=(list,val)=>list.map(v=>`<option value="${esc(v)}" ${v===val?'selected':''}>${esc(v||'不填写')}</option>`).join('');
 function header(){
- $('bar').innerHTML=`<div class="top"><div class="brand">${logo}期末评语工作台</div><nav class="steps">${['班级名单','写评语','核对与导出'].map((t,i)=>(i?'<i></i>':'')+btn('page',`<b>${i<state.page?icon('check'):i+1}</b>${t}`,i===state.page?'active':i<state.page?'done':'',i)).join('')}</nav><div class="flex actions"><small id="storage"></small>${state.demo?btn('exit','退出示例'):btn('files',icon('folder')+'班级文件'+icon('down'))}</div></div>`;
+ const notes=['选学段，导入班级名单','点选特点，起草并修改评语','排版核对，打印或导出'];
+ $('bar').innerHTML=`<div class="side"><div class="sideBrand">${logo}<span><b>期末评语工作台</b><small>班主任的期末寄语助手</small></span></div><nav class="steps">${['班级名单','写评语','核对与导出'].map((t,i)=>btn('page',`<b>${i<state.page?icon('check'):i+1}</b><span class="stTxt"><strong>${t}</strong><small>${notes[i]}</small></span>`,i===state.page?'active':i<state.page?'done':'',i)).join('')}</nav><div class="sideFoot"><small id="storage"></small>${state.demo?btn('exit','退出示例','btn'):btn('files',icon('folder')+'班级文件','btn')}</div></div>`;
 }
 function go(p=state.page){
  clearTimeout(timer);timer=null;state.page=p;header();$('app').className='wrap'+(p===0?' home':'');if(!p)home();else if(p===1)editor();else review();save();window.scrollTo(0,0)
@@ -18613,17 +18712,21 @@ function parse(x){
  let rows=x.trim().split(/\r?\n/).map(l=>l.split('\t'));let col=rows[0].findIndex(v=>/^(学生姓名|姓名|名字|name)$/i.test(v.trim()));if(col>=0)rows.shift();
  return rows.flatMap(r=>col>=0?[r[col]||'']:r.length===1?r[0].split(/[、,，；;]/):r).map(x=>x.trim()).filter(Boolean)
 }
+
 function home(){
  const g=state.settings;
- $('app').innerHTML=`<div class="hero"><div><h1>写给每个孩子的<em>期末寄语</em></h1><p>从一份班级名单开始，记下这一学期的成长。</p></div>${art()}</div>
- <div class="basic box"><h2 class="flex"><span class="num">1</span>选择学段</h2><div class="row">${stages.map(v=>btn('stage',(g.stage===v?icon('check'):'')+v,'btn '+(g.stage===v?'chosen':''),v)).join('')}</div>
+ $('app').innerHTML=`<div class="homeTop"><h1>写给每个孩子的<em>期末寄语</em></h1><p>从一份班级名单开始，记下这一学期的成长。</p></div>
+ <div class="homeGrid">
+ <aside class="box basic"><h2 class="flex"><span class="num">1</span>选择学段</h2><div class="row">${stages.map(v=>btn('stage',(g.stage===v?icon('check'):'')+v,'btn '+(g.stage===v?'chosen':''),v)).join('')}</div>
  ${g.stage==='幼儿园'?`<select id="age" aria-label="班龄"><option value="">通用班龄</option>${opt(['小班','中班','大班'],g.age)}</select>${g.age==='大班'?`<select id="scene" aria-label="用途">${opt(['期末评语','毕业寄语'],g.scene===2?'毕业寄语':'期末评语')}</select>`:''}`:''}
- <label class="flex">班级名称<input id="title" placeholder="选填，如三年级（2）班" maxlength="30" value="${esc(state.title)}"></label></div>
- <div class="entry box"><section><div class="spread"><h2 class="flex"><span class="num">2</span>添加学生</h2>${btn('upload',icon('up')+'导入表格','btn soft')}</div>
+ <label class="flex">班级名称<input id="title" placeholder="选填，如三年级（2）班" maxlength="30" value="${esc(state.title)}"></label>
+ ${btn('start','开始写评语 '+icon('right'),'btn primary go')}
+ <small class="lock">${icon('lock')}数据保存在当前浏览器，共用电脑请在完成后清除。</small></aside>
+ <section class="box entry"><section><div class="spread"><h2 class="flex"><span class="num">2</span>添加学生</h2>${btn('upload',icon('up')+'导入表格','btn soft')}</div>
  <p class="muted">直接粘贴 Excel 或 WPS 的姓名列，也可以每行输入一个姓名。</p><textarea id="names" aria-label="学生名单" placeholder="在这里粘贴姓名，例如&#10;林知夏&#10;陈一诺&#10;周明远">${esc(source)}</textarea>
  <div class="spread" style="margin-top:10px"><small>支持拖入 XLSX、CSV 或 TXT 文件</small>${btn('empty','清空输入','link')}</div></section>
- <section><div class="spread"><h2 class="flex">${icon('list')}名单预览</h2><span class="badge" id="total"></span></div><div id="preview" class="preview"></div></section></div>
- <div class="spread bottom"><span class="flex muted">${icon('lock')}数据保存在当前浏览器，共用电脑请在完成后清除。</span>${btn('start','开始写评语 '+icon('right'),'btn primary')}</div>`;
+ <section><div class="spread"><h2 class="flex">${icon('list')}名单预览</h2><span class="badge" id="total"></span></div><div id="preview" class="preview"></div></section></section>
+ </div>`;
  preview()
 }
 function preview(){
@@ -18662,14 +18765,15 @@ function count(s){
  const t=s.comment.trimStart(),hello=V67.stageSalute(s.name,state.settings.stage);
  return state.settings.countMode==='han'?((t.startsWith(hello)?t.slice(hello.length):t).match(/\p{Script=Han}/gu)||[]).length:Array.from(s.comment.replace(/\r?\n/g,'')).length
 }
+
 function editor(){
  const g=state.settings;
  $('app').innerHTML=`<div class="spread heading"><div class="flex"><h1 style="overflow-wrap:anywhere">${esc(title())}</h1><span class="badge ${state.demo?'gold':''}">${state.demo?'示例班级':esc(g.stage+g.age+(g.scene?' · 毕业':''))}</span>
  ${btn('settings',icon('settings')+g.min+'–'+g.max+' 字 · '+g.defaultStyle,'link')}</div>
  <div class="flex"><span class="muted">已定稿 <b class="count">${done()} / ${state.students.length}</b></span><div class="progress"><span style="width:${done()/state.students.length*100}%"></span></div>${btn('page','核对与导出 '+icon('right'),'btn',2)}</div></div>
+ <div class="box roster"><div class="panelTitle"><h2>学生名单</h2><small>${state.students.length} 人</small></div><input class="search" placeholder="搜索姓名" id="search" value="${esc(query)}" aria-label="搜索姓名">
+ <div class="segments">${btn('filter','全部',filter?'':'on','all')}${btn('filter','未定稿',filter?'on':'','open')}</div><div id="people" class="scroll"></div>${btn('batch',icon('list')+'批量补写','btn soft')}</div>
  <div class="desk">
- <aside class="box people"><div class="panelTitle"><h2>学生名单</h2><small>${state.students.length} 人</small></div><input class="search" placeholder="搜索姓名" id="search" value="${esc(query)}" aria-label="搜索姓名">
- <div class="segments">${btn('filter','全部',filter?'':'on','all')}${btn('filter','未定稿',filter?'on':'','open')}</div><div id="people" class="scroll"></div>${btn('batch',icon('list')+'批量补写','btn soft')}</aside>
  <section class="box"><div class="form scroll pad" id="form"></div></section><section class="box draft pad" id="draft"></section></div>`;
  people(true);form();draft()
 }
