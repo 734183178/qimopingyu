@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末评语工作台 · 安装引导</title>
+<style>
+:root{--ink:#183f40;--sub:#506b66;--teal:#106f65;--mint:#e4f4ed;--line:#dce6e1;--paper:#fffefa;--gold:#a66017}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f3;color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:46px 22px 64px}
+.hero{background:linear-gradient(110deg,#e5f2eb 12%,#f9f8e9 72%,#d9eeeb);border-radius:22px;padding:40px 42px;margin-bottom:26px}
+h1{font:900 36px/1.35 'Songti SC','STSong',serif;letter-spacing:1px;margin:0}
+.hero p{margin:12px 0 0;color:#496b65;font-size:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin-bottom:18px;box-shadow:0 3px 10px #243e3405}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font:600 15px system-ui;margin-right:10px}
+h2{font-size:21px;margin:0 0 12px;display:flex;align-items:center}
+p{margin:0 0 10px;color:var(--sub)}
+.cmd{width:100%;min-height:132px;border:1px solid #d5e1db;border-radius:11px;padding:14px 16px;background:#fbfdfb;color:var(--ink);font:15px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;resize:vertical}
+button{margin-top:14px;border:0;border-radius:10px;padding:12px 24px;background:var(--teal);color:#fff;font:inherit;font-size:17px;cursor:pointer}
+button:hover{background:#09594f}
+.tip{margin-top:12px;background:#fff5e5;border:1px solid #f0dfbf;color:#85511c;border-radius:10px;padding:10px 14px;font-size:15px}
+ol{margin:8px 0 0;padding-left:22px;color:var(--sub)}
+li{margin:6px 0}
+code{background:#eef3ef;border-radius:4px;padding:1px 6px;font-size:14px}
+@media(max-width:600px){main{padding:22px 14px 40px}.hero{padding:26px 22px}h1{font-size:28px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <h1>期末评语工作台</h1>
+  <p>把学生名单交给千问办公，全班评语在可视化工作台里逐份核对、排版、打印。也可以直接打开工作台，自己点选特点、用本地词库生成评语——两种方式都能用。</p>
+</div>
+
+<section class="card">
+  <h2><span class="step">1</span>安装并打开千问办公</h2>
+  <p>电脑上先装好千问办公客户端，并登录。后面只需要跟它聊天，不用懂代码或 HTML。</p>
+</section>
+
+<section class="card">
+  <h2><span class="step">2</span>复制下面这段指令</h2>
+  <textarea class="cmd" id="cmd" readonly></textarea>
+  <button id="copy">一键复制指令</button>
+  <div class="tip">发布提示：把页面源码中的 <code>__GITHUB_REPO_URL__</code> 换成实际 GitHub 仓库地址后，再把这个页面发给老师。</div>
+</section>
+
+<section class="card">
+  <h2><span class="step">3</span>粘贴到千问办公，按提示操作</h2>
+  <ol>
+    <li>把复制的指令粘贴到千问办公对话框并发送，等待安装与工作台打开。</li>
+    <li>告诉它任教年级、评语风格和字数，再把学生名单、以往评语或观察记录发过去。</li>
+    <li>在工作台里逐份核对；想改哪一句，直接跟千问说，页面会自动更新。也可以自己点选特点、手动生成或修改评语，手改的评语不会被 AI 覆盖。</li>
+    <li>确认无误后，切到「排版与导出」选卡片样式与署名，打印或下载 CSV。</li>
+  </ol>
+  <div class="tip">学生名单与评语只保存在本机，不随工具上传。若涉及真实学生信息，可先用化名或去掉敏感信息。</div>
+</section>
+</main>
+<script>
+const REPO='https://github.com/734183178/qimopingyu';
+const CMD='请帮我安装以下 GitHub 仓库中的「期末评语工作台」Skill，安装完成后打开可视化工作台，并引导我完成期末评语制作。\n\n仓库地址：'+REPO+'\n\n我是____年级，评语风格____，每人____字，学生名单如下：\n（把名单粘贴在这里）';
+document.getElementById('cmd').value=CMD;
+document.getElementById('copy').onclick=async()=>{
+  const el=document.getElementById('cmd'),btn=document.getElementById('copy');
+  try{await navigator.clipboard.writeText(el.value);btn.textContent='已复制，去千问办公粘贴'}
+  catch{el.select();document.execCommand('copy');btn.textContent='已复制，去千问办公粘贴'}
+};
+</script>
+</body>
+</html>
