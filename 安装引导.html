@@ -17,9 +17,8 @@ h1{font:900 36px/1.35 'Songti SC','STSong',serif;letter-spacing:1px;margin:0}
 h2{font-size:21px;margin:0 0 12px;display:flex;align-items:center}
 p{margin:0 0 10px;color:var(--sub)}
 .cmd{width:100%;min-height:132px;border:1px solid #d5e1db;border-radius:11px;padding:14px 16px;background:#fbfdfb;color:var(--ink);font:15px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;resize:vertical}
-button{margin-top:14px;border:0;border-radius:10px;padding:12px 24px;background:var(--teal);color:#fff;font:inherit;font-size:17px;cursor:pointer}
+button,.dl{display:inline-block;margin-top:14px;border:0;border-radius:10px;padding:12px 24px;background:var(--teal);color:#fff;font:inherit;font-size:17px;cursor:pointer;text-decoration:none}
 button:hover,.dl:hover{background:#09594f}
-.dl{display:inline-block;margin-top:12px;border-radius:10px;padding:12px 24px;background:var(--teal);color:#fff;text-decoration:none;font-size:17px}
 .tip{margin-top:12px;background:#fff5e5;border:1px solid #f0dfbf;color:#85511c;border-radius:10px;padding:10px 14px;font-size:15px}
 ol{margin:8px 0 0;padding-left:22px;color:var(--sub)}
 li{margin:6px 0}
@@ -31,7 +30,7 @@ code{background:#eef3ef;border-radius:4px;padding:1px 6px;font-size:14px}
 <main>
 <div class="hero">
   <h1>期末评语工作台</h1>
-  <p>把学生名单交给千问办公，全班评语在可视化工作台里逐份核对、排版、打印。也可以直接打开工作台，自己点选特点、用本地词库生成评语——两种方式都能用。</p>
+  <p>把学生名单交给千问办公，评语自动出现在可视化工作台里，可逐份核对、排版、打印；也能自己点选特点手动生成。</p>
 </div>
 
 <section class="card">
@@ -42,19 +41,20 @@ code{background:#eef3ef;border-radius:4px;padding:1px 6px;font-size:14px}
 </section>
 
 <section class="card">
-  <h2><span class="step">2</span>复制下面这段指令</h2>
+  <h2><span class="step">2</span>发一句话，安装并打开工作台</h2>
+  <p>点「一键复制指令」，粘贴到千问办公对话框并发送。千问会安装「期末评语工作台」Skill，并自动打开可视化工作台。</p>
   <textarea class="cmd" id="cmd" readonly></textarea>
   <button id="copy">一键复制指令</button>
-  <div class="tip">指令里已经带上仓库地址，直接复制即可；下面四处下划线按自己的班级填好。</div>
+  <div class="tip">指令里已经带上仓库地址，直接复制即可；四处下划线按自己的班级填好。</div>
 </section>
 
 <section class="card">
-  <h2><span class="step">3</span>粘贴到千问办公，按提示操作</h2>
+  <h2><span class="step">3</span>把学生名单发进千问，自动填充</h2>
+  <p>把名单连同年级、评语风格、字数发过去（第 2 步指令里已留好位置），千问会导入名单、分析学生情况并写出评语，工作台自动刷新显示，不用自己一个个录入。</p>
   <ol>
-    <li>把复制的指令粘贴到千问办公对话框并发送，等待安装与工作台打开。</li>
-    <li>告诉它任教年级、评语风格和字数，再把学生名单、以往评语或观察记录发过去。</li>
-    <li>在工作台里逐份核对；想改哪一句，直接跟千问说，页面会自动更新。也可以自己点选特点、手动生成或修改评语，手改的评语不会被 AI 覆盖。</li>
-    <li>确认无误后，切到「排版与导出」选卡片样式与署名，打印或下载 CSV。</li>
+    <li>有往年评语、日常观察记录，也可以继续发给千问，评语会写得更贴合每个孩子。</li>
+    <li>想改哪一句，直接说「某某的评语亲切一点」，工作台自动更新；自己在页面上手动改的评语不会被覆盖。</li>
+    <li>确认无误后，切到「核对与导出」选卡片样式、字号与署名，打印或下载备份。</li>
   </ol>
   <div class="tip">学生名单与评语只保存在本机，不随工具上传。若涉及真实学生信息，可先用化名或去掉敏感信息。</div>
 </section>
