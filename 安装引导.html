@@ -27,18 +27,18 @@ button:hover,.dl:hover{background:#09594f}
 <main>
 <div class="hero">
   <h1>期末评语工作台</h1>
-  <p>把学生名单交给千问办公，评语自动出现在工作台里，可核对、排版、打印。</p>
+  <p>把学生名单交给千问AI工具，评语自动出现在工作台里，可核对、排版、打印。</p>
 </div>
 
 <section class="card">
-  <h2><span class="step">1</span>下载安装千问办公</h2>
+  <h2><span class="step">1</span>下载安装千问AI工具</h2>
   <p>点击下方按钮下载，安装后注册并登录。</p>
-  <a class="dl" href="https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe?response-content-disposition=attachment%3Bfilename%3Dqwenworkcn-rentuibangdownload2659_setup-x64.exe" target="_blank" rel="noopener noreferrer">点击下载千问办公（Windows 64 位）</a>
+  <a class="dl" href="https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe?response-content-disposition=attachment%3Bfilename%3Dqwenworkcn-rentuibangdownload2659_setup-x64.exe" target="_blank" rel="noopener noreferrer">点击下载千问AI工具（Windows 64 位）</a>
 </section>
 
 <section class="card">
   <h2><span class="step">2</span>发一句话，安装并打开工作台</h2>
-  <p>点「一键复制指令」，粘贴到千问办公对话框并发送，工作台会自动打开。</p>
+  <p>点「一键复制指令」，粘贴到千问AI工具对话框并发送，工作台会自动打开。</p>
   <textarea class="cmd" id="cmd" readonly></textarea>
   <button id="copy">一键复制指令</button>
 </section>
@@ -54,8 +54,8 @@ const CMD='请帮我安装以下 GitHub 仓库中的「期末评语工作台」S
 document.getElementById('cmd').value=CMD;
 document.getElementById('copy').onclick=async()=>{
   const el=document.getElementById('cmd'),btn=document.getElementById('copy');
-  try{await navigator.clipboard.writeText(el.value);btn.textContent='已复制，去千问办公粘贴'}
-  catch{el.select();document.execCommand('copy');btn.textContent='已复制，去千问办公粘贴'}
+  try{await navigator.clipboard.writeText(el.value);btn.textContent='已复制，去千问AI工具粘贴'}
+  catch{el.select();document.execCommand('copy');btn.textContent='已复制，去千问AI工具粘贴'}
 };
 </script>
 </body>
