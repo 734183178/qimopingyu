@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>期末评语工作台 · 安装引导</title>
 <style>
-:root{--ink:#183f40;--sub:#506b66;--teal:#106f65;--mint:#e4f4ed;--line:#dce6e1;--paper:#fffefa;--gold:#a66017}
+:root{--ink:#183f40;--sub:#506b66;--teal:#106f65;--line:#dce6e1;--paper:#fffefa}
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7f3;color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft Yahei',sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:760px;margin:0 auto;padding:46px 22px 64px}
@@ -16,13 +16,10 @@ h1{font:900 36px/1.35 'Songti SC','STSong',serif;letter-spacing:1px;margin:0}
 .step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font:600 15px system-ui;margin-right:10px}
 h2{font-size:21px;margin:0 0 12px;display:flex;align-items:center}
 p{margin:0 0 10px;color:var(--sub)}
-.cmd{width:100%;min-height:132px;border:1px solid #d5e1db;border-radius:11px;padding:14px 16px;background:#fbfdfb;color:var(--ink);font:15px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;resize:vertical}
+.cmd{width:100%;min-height:96px;border:1px solid #d5e1db;border-radius:11px;padding:14px 16px;background:#fbfdfb;color:var(--ink);font:15px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;resize:vertical}
 button,.dl{display:inline-block;margin-top:14px;border:0;border-radius:10px;padding:12px 24px;background:var(--teal);color:#fff;font:inherit;font-size:17px;cursor:pointer;text-decoration:none}
 button:hover,.dl:hover{background:#09594f}
 .tip{margin-top:12px;background:#fff5e5;border:1px solid #f0dfbf;color:#85511c;border-radius:10px;padding:10px 14px;font-size:15px}
-ol{margin:8px 0 0;padding-left:22px;color:var(--sub)}
-li{margin:6px 0}
-code{background:#eef3ef;border-radius:4px;padding:1px 6px;font-size:14px}
 @media(max-width:600px){main{padding:22px 14px 40px}.hero{padding:26px 22px}h1{font-size:28px}.card{padding:20px}}
 </style>
 </head>
@@ -30,38 +27,31 @@ code{background:#eef3ef;border-radius:4px;padding:1px 6px;font-size:14px}
 <main>
 <div class="hero">
   <h1>期末评语工作台</h1>
-  <p>把学生名单交给千问办公，评语自动出现在可视化工作台里，可逐份核对、排版、打印；也能自己点选特点手动生成。</p>
+  <p>把学生名单交给千问办公，评语自动出现在工作台里，可核对、排版、打印。</p>
 </div>
 
 <section class="card">
   <h2><span class="step">1</span>下载安装千问办公</h2>
-  <p>点击下方按钮下载，安装后注册并登录。后面只需要跟它聊天，不用懂代码或 HTML。</p>
+  <p>点击下方按钮下载，安装后注册并登录。</p>
   <a class="dl" href="https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe?response-content-disposition=attachment%3Bfilename%3Dqwenworkcn-rentuibangdownload2659_setup-x64.exe" target="_blank" rel="noopener noreferrer">点击下载千问办公（Windows 64 位）</a>
   <div class="tip">请使用本页这个下载链接，不要换成其他地址。</div>
 </section>
 
 <section class="card">
   <h2><span class="step">2</span>发一句话，安装并打开工作台</h2>
-  <p>点「一键复制指令」，粘贴到千问办公对话框并发送。千问会安装「期末评语工作台」Skill，并自动打开可视化工作台。</p>
+  <p>点「一键复制指令」，粘贴到千问办公对话框并发送，工作台会自动打开。</p>
   <textarea class="cmd" id="cmd" readonly></textarea>
   <button id="copy">一键复制指令</button>
-  <div class="tip">指令里已经带上仓库地址，直接复制即可；四处下划线按自己的班级填好。</div>
 </section>
 
 <section class="card">
-  <h2><span class="step">3</span>把学生名单发进千问，自动填充</h2>
-  <p>把名单连同年级、评语风格、字数发过去（第 2 步指令里已留好位置），千问会导入名单、分析学生情况并写出评语，工作台自动刷新显示，不用自己一个个录入。</p>
-  <ol>
-    <li>有往年评语、日常观察记录，也可以继续发给千问，评语会写得更贴合每个孩子。</li>
-    <li>想改哪一句，直接说「某某的评语亲切一点」，工作台自动更新；自己在页面上手动改的评语不会被覆盖。</li>
-    <li>确认无误后，切到「核对与导出」选卡片样式、字号与署名，打印或下载备份。</li>
-  </ol>
-  <div class="tip">学生名单与评语只保存在本机，不随工具上传。若涉及真实学生信息，可先用化名或去掉敏感信息。</div>
+  <h2><span class="step">3</span>把学生名单交过去</h2>
+  <p>学生名单可以发在这个对话窗口，也可以直接在打开的页面里导入。名单交过去后，评语自动出现在工作台；想改哪一句，直接跟千问说，页面会自动更新。</p>
+  <div class="tip">学生名单与评语只保存在本机，不随工具上传。</div>
 </section>
 </main>
 <script>
-const REPO='https://github.com/734183178/qimopingyu';
-const CMD='请帮我安装以下 GitHub 仓库中的「期末评语工作台」Skill，安装完成后打开可视化工作台，并引导我完成期末评语制作。\n\n仓库地址：'+REPO+'\n\n我是____年级，评语风格____，每人____字，学生名单如下：\n（把名单粘贴在这里）';
+const CMD='请帮我安装以下 GitHub 仓库中的「期末评语工作台」Skill，安装完成后打开可视化工作台，并引导我完成期末评语制作。\n仓库地址：https://github.com/734183178/qimopingyu';
 document.getElementById('cmd').value=CMD;
 document.getElementById('copy').onclick=async()=>{
   const el=document.getElementById('cmd'),btn=document.getElementById('copy');
